@@ -422,7 +422,25 @@ $('btn-again').onclick = startNewGame;
 $('btn-new').onclick = () => { if (confirm('Start a new game? Current progress will be lost.')) startNewGame(); };
 $('btn-rules').onclick = () => { $('rules').hidden = false; $('rules-close').focus(); };
 $('rules-close').onclick = () => { $('rules').hidden = true; $('btn-rules').focus(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rules').hidden) $('rules-close').click(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !$('rules').hidden) {
+    $('rules-close').click();
+  }
+
+  if ($('rules').hidden && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key.toLowerCase() === 's') {
+      sortHand('suit');
+      renderAll();
+    }
+
+    if (e.key.toLowerCase() === 'r') {
+      sortHand('rank');
+      renderAll();
+    }
+  }
+});
+
+
 $('hand').addEventListener('dragover', e => e.preventDefault());
 $('hand').addEventListener('drop', e => { e.preventDefault(); reorderHand(e.dataTransfer.getData('text/plain'), 1e9); renderAll(); });
 
